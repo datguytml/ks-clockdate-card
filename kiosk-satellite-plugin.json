@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "ks-clockdate-card",
+  "name": "Clock & Date Card",
+  "version": "1.0.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "A native dashboard clock in the style of Home Assistant's Clock card: large hours and minutes with seconds and am/pm stacked beside them, and the date in the format you choose. No code.",
+  "author": "datguytml",
+  "license": "MIT",
+  "icon": "icon.png",
+  "capabilities": [
+    "dashboard.card"
+  ],
+  "settings": [],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "clock",
+        "name": "Clock",
+        "description": "Time with stacked seconds and am/pm, and the date in a format you pick.",
+        "icon": "mdi:clock-digital",
+        "group": "information",
+        "template": "cards/clock.json",
+        "size": {
+          "columns": 6,
+          "rows": 2
+        },
+        "settings": [
+          {
+            "key": "title",
+            "type": "text",
+            "name": "Title",
+            "placeholder": "None"
+          },
+          {
+            "key": "clock_size",
+            "type": "select",
+            "name": "Clock size",
+            "options": [
+              {
+                "value": "small",
+                "label": "Small"
+              },
+              {
+                "value": "medium",
+                "label": "Medium"
+              },
+              {
+                "value": "large",
+                "label": "Large"
+              },
+              {
+                "value": "scale",
+                "label": "Scale (fit the card)"
+              }
+            ],
+            "default": "medium"
+          },
+          {
+            "key": "time_format",
+            "type": "select",
+            "name": "Time format",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Device setting"
+              },
+              {
+                "value": "12",
+                "label": "12 hour"
+              },
+              {
+                "value": "24",
+                "label": "24 hour"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "key": "show_seconds",
+            "type": "switch",
+            "name": "Show seconds",
+            "default": false
+          },
+          {
+            "key": "date_format",
+            "type": "select",
+            "name": "Date format",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "month_ordinal",
+                "label": "December 7th, 2026"
+              },
+              {
+                "value": "weekday_ordinal",
+                "label": "Monday, December 7th"
+              },
+              {
+                "value": "full",
+                "label": "Monday, December 7, 2026"
+              },
+              {
+                "value": "long",
+                "label": "December 7, 2026"
+              },
+              {
+                "value": "medium",
+                "label": "Dec 7, 2026"
+              },
+              {
+                "value": "short_weekday",
+                "label": "Mon, Dec 7"
+              },
+              {
+                "value": "us_short",
+                "label": "12/07/26 (mm/dd/yy)"
+              },
+              {
+                "value": "us",
+                "label": "12/07/2026 (mm/dd/yyyy)"
+              },
+              {
+                "value": "eu",
+                "label": "07/12/2026 (dd/mm/yyyy)"
+              },
+              {
+                "value": "iso",
+                "label": "2026-12-07 (yyyy-mm-dd)"
+              },
+              {
+                "value": "locale_long",
+                "label": "Long, in the kiosk's language"
+              },
+              {
+                "value": "locale_short",
+                "label": "Short, in the kiosk's language"
+              },
+              {
+                "value": "custom",
+                "label": "Custom codes"
+              }
+            ],
+            "default": "month_ordinal"
+          },
+          {
+            "key": "date_custom",
+            "type": "text",
+            "name": "Custom date format",
+            "placeholder": "dddd, MMMM Do, yyyy",
+            "default": "dddd, MMMM Do, yyyy"
+          },
+          {
+            "key": "transparent",
+            "type": "switch",
+            "name": "Transparent background",
+            "default": false
+          }
+        ]
+      }
+    ]
+  }
+}

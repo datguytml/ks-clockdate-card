@@ -1,0 +1,189 @@
+{
+  "type": "box",
+  "shell": false,
+  "align": "center",
+  "padding": "=size.inset",
+  "radius": "=size.radius",
+  "clip": true,
+  "fill": "=config.transparent ? 'rgba(0, 0, 0, 0)' : skin.card",
+  "border": "=config.transparent ? null : skin.border",
+  "border_width": 1,
+  "child": {
+    "type": "stack",
+    "children": [
+      {
+        "type": "column",
+        "visible": "=config.clock_size != 'scale'",
+        "align": "center",
+        "justify": "center",
+        "gap": "=max(2, (size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.04)",
+        "children": [
+          {
+            "type": "text",
+            "visible": "=len(config.title ?? '') > 0",
+            "text": "=config.title",
+            "size": "=size.state",
+            "color": "skin.muted",
+            "align": "center"
+          },
+          {
+            "type": "row",
+            "align": "center",
+            "gap": "=(size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.1",
+            "children": [
+              {
+                "type": "text",
+                "text": "=date(now, (config.time_format == '24' || (config.time_format != '12' && len(time(now)) <= 5)) ? 'HH:mm' : 'h:mm')",
+                "size": "=(size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6)))",
+                "weight": "semibold",
+                "line_height": 1,
+                "spacing": "=(size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * -0.02"
+              },
+              {
+                "type": "column",
+                "visible": "=config.show_seconds || !(config.time_format == '24' || (config.time_format != '12' && len(time(now)) <= 5))",
+                "align": "start",
+                "gap": 0,
+                "children": [
+                  {
+                    "type": "text",
+                    "visible": "=config.show_seconds",
+                    "text": "=pad(now.second, 2)",
+                    "size": "=((size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.42)",
+                    "weight": "semibold",
+                    "color": "=alpha(skin.text, 0.55)",
+                    "line_height": 1
+                  },
+                  {
+                    "type": "text",
+                    "visible": "=!config.show_seconds && !(config.time_format == '24' || (config.time_format != '12' && len(time(now)) <= 5))",
+                    "text": " ",
+                    "size": "=((size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.42)",
+                    "line_height": 1
+                  },
+                  {
+                    "type": "text",
+                    "visible": "=!(config.time_format == '24' || (config.time_format != '12' && len(time(now)) <= 5))",
+                    "text": "=lower(date(now, 'a'))",
+                    "size": "=((size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.42)",
+                    "weight": "semibold",
+                    "color": "=alpha(skin.text, 0.75)",
+                    "line_height": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "visible": "=config.date_format != 'none' && config.date_format != 'custom'",
+            "text": "=config.date_format == 'month_ordinal' ? (date(now, 'MMMM') + ' ' + str(now.day) + ((now.day >= 11 && now.day <= 13) ? 'th' : (now.day % 10 == 1 ? 'st' : (now.day % 10 == 2 ? 'nd' : (now.day % 10 == 3 ? 'rd' : 'th')))) + ', ' + str(now.year)) : (config.date_format == 'weekday_ordinal' ? (date(now, 'EEEE, MMMM') + ' ' + str(now.day) + ((now.day >= 11 && now.day <= 13) ? 'th' : (now.day % 10 == 1 ? 'st' : (now.day % 10 == 2 ? 'nd' : (now.day % 10 == 3 ? 'rd' : 'th'))))) : date(now, (config.date_format == 'full' ? 'EEEE, MMMM d, y' : (config.date_format == 'long' ? 'MMMM d, y' : (config.date_format == 'medium' ? 'MMM d, y' : (config.date_format == 'short_weekday' ? 'EEE, MMM d' : (config.date_format == 'us_short' ? 'MM/dd/yy' : (config.date_format == 'us' ? 'MM/dd/yyyy' : (config.date_format == 'eu' ? 'dd/MM/yyyy' : (config.date_format == 'iso' ? 'yyyy-MM-dd' : (config.date_format == 'locale_long' ? 'yMMMMEEEEd' : (config.date_format == 'locale_short' ? 'yMd' : 'yMMMd'))))))))))))",
+            "size": "=max(size.name, (size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.26)",
+            "align": "center",
+            "line_height": 1.15
+          },
+          {
+            "type": "text",
+            "visible": "=config.date_format == 'custom' && len(config.date_custom ?? '') > 0",
+            "text": "{%- set f = config.date_custom | default('', true) | string -%}{%- set t = now() -%}{%- set n = t.day -%}{%- set sfx = 'th' if 11 <= n <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') -%}{%- set m = {'dddd': t.strftime('%A'), 'ddd': t.strftime('%a'), 'Do': n ~ sfx, 'DD': t.strftime('%d'), 'dd': t.strftime('%d'), 'D': n | string, 'd': n | string, 'MMMM': t.strftime('%B'), 'MMM': t.strftime('%b'), 'MM': t.strftime('%m'), 'M': t.month | string, 'YYYY': t.year | string, 'YY': t.strftime('%y')} -%}{%- set ns = namespace(out='') -%}{%- for k in f | regex_findall('[\\\\x5b][^]]*[]]|dddd|ddd|Do|DD|dd|D|d|[Mm]{4}|[Mm]{3}|[Mm]{2}|[Mm]|[Yy]{4}|[Yy]{2}|.') -%}{%- set key = k if k[0] in 'dD' else k | upper -%}{%- if k | length > 1 and k[0] == '[' and k[-1] == ']' -%}{%- set ns.out = ns.out ~ k[1:-1] -%}{%- else -%}{%- set ns.out = ns.out ~ m.get(key, k) -%}{%- endif -%}{%- endfor -%}{{ ns.out }}",
+            "size": "=max(size.name, (size.title * (config.clock_size == 'small' ? 1.6 : (config.clock_size == 'large' ? 3.8 : 2.6))) * 0.26)",
+            "align": "center",
+            "line_height": 1.15
+          }
+        ]
+      },
+      {
+        "type": "column",
+        "visible": "=config.clock_size == 'scale'",
+        "fill": true,
+        "align": "stretch",
+        "gap": 2,
+        "children": [
+          {
+            "type": "text",
+            "visible": "=len(config.title ?? '') > 0",
+            "text": "=config.title",
+            "size": "=size.state",
+            "color": "skin.muted",
+            "align": "center"
+          },
+          {
+            "type": "vector",
+            "flex": 1,
+            "visible": "=config.clock_size == 'scale' && now.minute >= 0 && (!config.show_seconds || now.second >= 0)",
+            "ops": [
+              {
+                "type": "repeat",
+                "as": "k",
+                "items": "=[[date(now, (config.time_format == '24' || (config.time_format != '12' && len(time(now)) <= 5)) ? 'HH:mm' : 'h:mm'), (config.date_format != 'none' && config.date_format != 'custom') ? (config.date_format == 'month_ordinal' ? (date(now, 'MMMM') + ' ' + str(now.day) + ((now.day >= 11 && now.day <= 13) ? 'th' : (now.day % 10 == 1 ? 'st' : (now.day % 10 == 2 ? 'nd' : (now.day % 10 == 3 ? 'rd' : 'th')))) + ', ' + str(now.year)) : (config.date_format == 'weekday_ordinal' ? (date(now, 'EEEE, MMMM') + ' ' + str(now.day) + ((now.day >= 11 && now.day <= 13) ? 'th' : (now.day % 10 == 1 ? 'st' : (now.day % 10 == 2 ? 'nd' : (now.day % 10 == 3 ? 'rd' : 'th'))))) : date(now, (config.date_format == 'full' ? 'EEEE, MMMM d, y' : (config.date_format == 'long' ? 'MMMM d, y' : (config.date_format == 'medium' ? 'MMM d, y' : (config.date_format == 'short_weekday' ? 'EEE, MMM d' : (config.date_format == 'us_short' ? 'MM/dd/yy' : (config.date_format == 'us' ? 'MM/dd/yyyy' : (config.date_format == 'eu' ? 'dd/MM/yyyy' : (config.date_format == 'iso' ? 'yyyy-MM-dd' : (config.date_format == 'locale_long' ? 'yMMMMEEEEd' : (config.date_format == 'locale_short' ? 'yMd' : 'yMMMd'))))))))))))) : '', (config.time_format == '24' || (config.time_format != '12' && len(time(now)) <= 5)), config.show_seconds]]",
+                "ops": [
+                  {
+                    "type": "repeat",
+                    "as": "m",
+                    "items": "=[[((len(k[0]) - 1) * 0.575 + 0.28), (((len(k[0]) - 1) * 0.575 + 0.28) + (max(k[3] ? 0.483 : 0, !k[2] ? 0.6048 : 0) > 0 ? 0.1 + max(k[3] ? 0.483 : 0, !k[2] ? 0.6048 : 0) : 0)), max((((len(k[0]) - 1) * 0.575 + 0.28) + (max(k[3] ? 0.483 : 0, !k[2] ? 0.6048 : 0) > 0 ? 0.1 + max(k[3] ? 0.483 : 0, !k[2] ? 0.6048 : 0) : 0)), len(k[1]) * 0.143), len(k[1]) > 0 ? 1.1879 : 0.711]]",
+                    "ops": [
+                      {
+                        "type": "repeat",
+                        "as": "g",
+                        "items": "=[[clamp(min(box.w * 0.96 / m[2], box.h * 0.92 / m[3]), 1, 400)]]",
+                        "ops": [
+                          {
+                            "type": "text",
+                            "text": "=k[0]",
+                            "weight": "semibold",
+                            "fill": "skin.text",
+                            "size": "=g[0]",
+                            "x": "=((box.w - m[1] * g[0]) / 2)",
+                            "y": "=((box.h - m[3] * g[0]) / 2) - 0.217 * g[0]"
+                          },
+                          {
+                            "type": "text",
+                            "visible": "=k[3]",
+                            "text": "=pad(now.second, 2)",
+                            "weight": "semibold",
+                            "fill": "=alpha(skin.text, 0.55)",
+                            "size": "=0.42 * g[0]",
+                            "x": "=((box.w - m[1] * g[0]) / 2) + (m[0] + 0.1) * g[0]",
+                            "y": "=((box.h - m[3] * g[0]) / 2) - 0.09114 * g[0]"
+                          },
+                          {
+                            "type": "text",
+                            "visible": "=!k[2]",
+                            "text": "=lower(date(now, 'a'))",
+                            "weight": "semibold",
+                            "fill": "=alpha(skin.text, 0.75)",
+                            "size": "=0.42 * g[0]",
+                            "x": "=((box.w - m[1] * g[0]) / 2) + (m[0] + 0.1) * g[0]",
+                            "y": "=((box.h - m[3] * g[0]) / 2) + (0.711 - 0.3898) * g[0]"
+                          },
+                          {
+                            "type": "text",
+                            "visible": "=len(k[1]) > 0",
+                            "text": "=k[1]",
+                            "fill": "skin.text",
+                            "size": "=0.26 * g[0]",
+                            "align": "center",
+                            "x": "=box.w / 2",
+                            "y": "=((box.h - m[3] * g[0]) / 2) + (0.951 - 0.0564) * g[0]"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "visible": "=config.date_format == 'custom' && len(config.date_custom ?? '') > 0",
+            "text": "{%- set f = config.date_custom | default('', true) | string -%}{%- set t = now() -%}{%- set n = t.day -%}{%- set sfx = 'th' if 11 <= n <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') -%}{%- set m = {'dddd': t.strftime('%A'), 'ddd': t.strftime('%a'), 'Do': n ~ sfx, 'DD': t.strftime('%d'), 'dd': t.strftime('%d'), 'D': n | string, 'd': n | string, 'MMMM': t.strftime('%B'), 'MMM': t.strftime('%b'), 'MM': t.strftime('%m'), 'M': t.month | string, 'YYYY': t.year | string, 'YY': t.strftime('%y')} -%}{%- set ns = namespace(out='') -%}{%- for k in f | regex_findall('[\\\\x5b][^]]*[]]|dddd|ddd|Do|DD|dd|D|d|[Mm]{4}|[Mm]{3}|[Mm]{2}|[Mm]|[Yy]{4}|[Yy]{2}|.') -%}{%- set key = k if k[0] in 'dD' else k | upper -%}{%- if k | length > 1 and k[0] == '[' and k[-1] == ']' -%}{%- set ns.out = ns.out ~ k[1:-1] -%}{%- else -%}{%- set ns.out = ns.out ~ m.get(key, k) -%}{%- endif -%}{%- endfor -%}{{ ns.out }}",
+            "size": "=max(size.name, size.title * 0.676)",
+            "align": "center",
+            "line_height": 1.15
+          }
+        ]
+      }
+    ]
+  }
+}
