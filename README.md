@@ -14,6 +14,8 @@ The hours and minutes are large, with the seconds and am/pm stacked in a column 
 
 This plugin has no code. It is a card template the Kiosk Satellite app draws itself, and it needs **Kiosk Satellite 2026.12.3** or later.
 
+This plugin was made by Claude, with little code verification, but has been tested. Install at your own risk.
+
 ## Installation
 
 ### Community Plugins (Recommended)
